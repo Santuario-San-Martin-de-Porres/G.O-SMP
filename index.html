@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grupo de Oración San Martín de Porres (G.O. SMP) - 48 años de fe, alabanza y efusión del Espíritu Santo. Renovación Carismática Católica de Carabayllo, Lima, Perú.">
+    <title>G.O. SMP | Renovación Carismática Católica de Carabayllo</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#C41E24',       /* Rojo carmesí profesional inspirado en el logo */
+                            redDark: '#99151A',   /* Rojo profundo para hover y contraste */
+                            gold: '#C89220',      /* Dorado litúrgico elegante */
+                            goldLight: '#F3D078', /* Dorado suave para acentos en fondo oscuro */
+                            navy: '#0F172A',      /* Azul noche sobrio */
+                            navySoft: '#1E293B',  /* Gris azulado oscuro */
+                            ivory: '#FAF8F5',     /* Blanco marfil cálido */
+                            marian: '#0B6BA8'     /* Azul mariano discreto solo para acentos */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 4.5s ease-in-out infinite',
+                        'equalizer': 'equalizer 0.9s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        },
+                        equalizer: {
+                            '0%': { height: '25%' },
+                            '100%': { height: '100%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Encabezado con efecto cristal limpio */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Fondo elegante y luminoso para el Hero */
+        .hero-bg {
+            background:
+                radial-gradient(circle at 82% 18%, rgba(200, 146, 32, 0.12), transparent 45%),
+                radial-gradient(circle at 12% 82%, rgba(196, 30, 36, 0.08), transparent 45%),
+                linear-gradient(180deg, #FAF8F5 0%, #FFFFFF 100%);
+        }
+
+        /* Halo sutil dorado para el emblema */
+        @keyframes softHalo {
+            0%, 100% { box-shadow: 0 10px 30px rgba(200, 146, 32, 0.16), 0 0 0 1px rgba(200, 146, 32, 0.25); }
+            50% { box-shadow: 0 14px 40px rgba(196, 30, 36, 0.18), 0 0 0 4px rgba(200, 146, 32, 0.20); }
+        }
+        .soft-halo {
+            animation: softHalo 4.5s ease-in-out infinite;
+        }
+
+        /* Texto animado suave */
+        #animated-text {
+            display: inline-block;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        /* Barras del ecualizador */
+        .eq-bar {
+            width: 3.5px;
+            border-radius: 3px;
+            background: currentColor;
+            display: inline-block;
+        }
+        .eq-1 { animation: equalizer 0.75s ease-in-out infinite alternate; }
+        .eq-2 { animation: equalizer 1.05s ease-in-out infinite alternate 0.2s; }
+        .eq-3 { animation: equalizer 0.65s ease-in-out infinite alternate 0.35s; }
+        .eq-4 { animation: equalizer 0.90s ease-in-out infinite alternate 0.1s; }
+
+        /* Ocultar barra de scroll en el carrusel de novedades */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Estilo limpio para reproductores de audio */
+        audio {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-brand-ivory text-slate-800 antialiased selection:bg-brand-red selection:text-white overflow-x-hidden">
+
+    <!-- ==================== HEADER Y NAVEGACIÓN ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo con fondo blanco limpio (sin "48 Años" al costado) -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+                    <img src="logo.png" alt="Logo G.O. SMP" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/100x100/FFFFFF/C41E24?text=GO+SMP';">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-title font-extrabold text-brand-navy text-lg leading-tight group-hover:text-brand-red transition-colors">
+                        G.O. SMP
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500 tracking-wide">RCC de Carabayllo</span>
+                </div>
+            </a>
+
+            <!-- Menú Desktop -->
+            <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-700">
+                <a href="#inicio" class="hover:text-brand-red transition-colors">Inicio</a>
+                <a href="#novedades" class="hover:text-brand-red transition-colors">Novedades</a>
+                <a href="#rcc" class="hover:text-brand-red transition-colors">La RCC</a>
+                <a href="#veni-creator" class="hover:text-brand-red transition-colors">Veni Creator</a>
+                <a href="#historia" class="hover:text-brand-red transition-colors">Historia</a>
+                <a href="#jovenes" class="hover:text-brand-red transition-colors">Jóvenes</a>
+                <a href="#ministerio-musica" class="hover:text-brand-red transition-colors">Música</a>
+                <a href="#galeria" class="hover:text-brand-red transition-colors">Galería</a>
+                <a href="#ubicacion" class="hover:text-brand-red transition-colors">Ubicación</a>
+            </nav>
+
+            <!-- Botón CTA Header -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="#encuentros" class="bg-brand-red hover:bg-brand-redDark text-white px-5 py-2.5 rounded-full font-semibold text-sm shadow-md shadow-brand-red/20 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-regular fa-clock text-brand-goldLight"></i>
+                    <span>Miércoles 7 PM</span>
+                </a>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-brand-red hover:text-white transition-colors focus:outline-none" aria-label="Abrir Menú">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 px-6 py-5 shadow-2xl max-h-[80vh] overflow-y-auto">
+            <div class="flex flex-col gap-3 text-slate-700 font-semibold text-sm">
+                <a href="#inicio" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-house text-brand-red w-4"></i> Inicio</a>
+                <a href="#novedades" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-bullhorn text-brand-gold w-4"></i> Últimas Novedades</a>
+                <a href="#rcc" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-dove text-brand-red w-4"></i> La RCC y su Historia en el Perú</a>
+                <a href="#veni-creator" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-hands-praying text-brand-gold w-4"></i> Oración Veni Creator Spiritus</a>
+                <a href="#historia" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-landmark text-brand-red w-4"></i> 48 Años de Historia</a>
+                <a href="#jovenes" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-users text-brand-marian w-4"></i> Ministerio de Jóvenes</a>
+                <a href="#ministerio-musica" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-music text-brand-gold w-4"></i> Ministerio de Música y Cantos</a>
+                <a href="#encuentros" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-calendar-check text-brand-red w-4"></i> Asamblea de Oración</a>
+                <a href="#galeria" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-images text-slate-600 w-4"></i> Galería</a>
+                <a href="#faq" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-circle-question text-slate-600 w-4"></i> Preguntas Frecuentes</a>
+                <a href="#ubicacion" class="mobile-link py-2 hover:text-brand-red flex items-center gap-3"><i class="fa-solid fa-location-dot text-brand-red w-4"></i> Ubicación y Contacto</a>
+                <a href="https://wa.me/51998693678?text=Hola,%20deseo%20informaci%C3%B3n%20del%20Grupo%20de%20Oraci%C3%B3n%20SMP" target="_blank" rel="noopener noreferrer" class="mobile-link mt-2 w-full text-center bg-[#25D366] text-white py-3 rounded-xl font-bold shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp del Grupo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="pt-32 lg:pt-36 pb-20 hero-bg min-h-[92vh] flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-gold/40 text-brand-red text-xs font-bold tracking-wider uppercase mb-6 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                        Renovación Carismática Católica • Diócesis de Carabayllo
+                    </div>
+
+                    <h1 class="font-title text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-brand-navy leading-tight mb-5">
+                        Grupo de Oración <br>
+                        <span class="text-brand-red">San Martín de Porres</span>
+                    </h1>
+
+                    <!-- Frases Animadas -->
+                    <div class="min-h-[3.2rem] mb-5 flex items-center justify-center lg:justify-start">
+                        <p class="text-lg sm:text-xl font-semibold text-slate-700">
+                            Un espacio vivo para <span id="animated-text" class="text-brand-gold font-title border-b-2 border-brand-gold/60 pb-0.5">encender el fuego del Espíritu Santo</span>
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Desde hace <strong>48 años</strong> somos una comunidad católica de alabanza, oración y evangelización en la <strong>Parroquia Santuario San Martín de Porres</strong> (Lima, Perú). Ven a vivir un encuentro real con Jesús resucitado.
+                    </p>
+
+                    <!-- Botones Principales -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#encuentros" class="w-full sm:w-auto bg-brand-red hover:bg-brand-redDark text-white px-8 py-4 rounded-full font-bold shadow-lg shadow-brand-red/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-fire text-brand-goldLight"></i>
+                            <span>Únete este Miércoles</span>
+                        </a>
+                        <a href="#veni-creator" class="w-full sm:w-auto bg-white hover:bg-brand-navy hover:text-white text-brand-navy border border-slate-300 px-8 py-4 rounded-full font-bold transition-all shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-dove text-brand-gold"></i>
+                            <span>Orar Veni Creator</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Sobrios -->
+                    <div class="mt-10 grid grid-cols-3 gap-6 max-w-md mx-auto lg:mx-0 pt-6 border-t border-slate-200">
+                        <div>
+                            <span class="block font-title font-extrabold text-2xl text-brand-navy">48</span>
+                            <span class="text-xs font-medium text-slate-500">Años de Gracia</span>
+                        </div>
+                        <div>
+                            <span class="block font-title font-extrabold text-2xl text-brand-red">19 Jul</span>
+                            <span class="text-xs font-medium text-slate-500">Aniversario</span>
+                        </div>
+                        <div>
+                            <span class="block font-title font-extrabold text-2xl text-brand-gold">Mié 7PM</span>
+                            <span class="text-xs font-medium text-slate-500">Asamblea Semanal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logo sobre fondo blanco + Contador en Vivo -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-200/90 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-red via-brand-gold to-brand-red"></div>
+
+                        <!-- Emblema con Logo sobre fondo blanco limpio -->
+                        <div class="flex justify-center mb-6 mt-2">
+                            <div class="w-32 h-32 rounded-full bg-white p-3 soft-halo animate-float flex items-center justify-center border border-slate-100">
+                                <img src="logo.png" alt="Logo Oficial G.O. SMP" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/120x120/FFFFFF/C41E24?text=GO+SMP';">
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-6">
+                            <span class="inline-flex items-center gap-1.5 bg-brand-ivory text-brand-red font-bold text-xs uppercase px-3.5 py-1.5 rounded-full border border-brand-red/20 mb-2">
+                                <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                                Cuenta Regresiva en Vivo
+                            </span>
+                            <h2 class="font-title font-bold text-brand-navy text-xl sm:text-2xl">Próxima Asamblea de Oración</h2>
+                            <p class="text-slate-500 text-sm font-medium mt-1">Todos los Miércoles • 7:00 PM</p>
+                        </div>
+
+                        <!-- Reloj Contador -->
+                        <div class="grid grid-cols-4 gap-2.5 text-center mb-6">
+                            <div class="bg-brand-navy text-white p-3 rounded-2xl shadow-md">
+                                <span id="cd-days" class="block font-title font-extrabold text-2xl sm:text-3xl text-brand-goldLight">00</span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-300">Días</span>
+                            </div>
+                            <div class="bg-brand-navy text-white p-3 rounded-2xl shadow-md">
+                                <span id="cd-hours" class="block font-title font-extrabold text-2xl sm:text-3xl text-brand-goldLight">00</span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-300">Horas</span>
+                            </div>
+                            <div class="bg-brand-navy text-white p-3 rounded-2xl shadow-md">
+                                <span id="cd-mins" class="block font-title font-extrabold text-2xl sm:text-3xl text-brand-goldLight">00</span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-300">Min</span>
+                            </div>
+                            <div class="bg-brand-red text-white p-3 rounded-2xl shadow-md">
+                                <span id="cd-secs" class="block font-title font-extrabold text-2xl sm:text-3xl text-white">00</span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-red-100">Seg</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-brand-ivory p-4 rounded-2xl border border-slate-200/80 text-xs text-slate-700 flex items-center justify-between gap-2">
+                            <span class="flex items-center gap-2 font-semibold">
+                                <i class="fa-solid fa-location-dot text-brand-red text-sm"></i>
+                                Ca. Juan XXIII 309, SMP
+                            </span>
+                            <a href="#ubicacion" class="text-brand-red font-bold hover:underline shrink-0">Ver mapa &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÚLTIMAS NOVEDADES (DESLIZANTE / CARRUSEL) ==================== -->
+    <section id="novedades" class="py-24 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado y controles del slider -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-widest mb-2">
+                        <i class="fa-solid fa-bullhorn"></i> Anuncios y Eventos
+                    </span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                        Últimas Novedades
+                    </h2>
+                    <p class="text-slate-500 mt-2 text-sm sm:text-base max-w-xl">
+                        Desliza para conocer nuestras próximas asambleas, celebraciones y actividades parroquiales.
+                    </p>
+                </div>
+
+                <!-- Botones Anterior / Siguiente -->
+                <div class="flex items-center gap-3 self-start md:self-end">
+                    <button onclick="slideNovedades(-1)" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-brand-navy hover:bg-brand-red hover:text-white hover:border-brand-red transition-all flex items-center justify-center shadow-sm" aria-label="Anterior novedad">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="slideNovedades(1)" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-brand-navy hover:bg-brand-red hover:text-white hover:border-brand-red transition-all flex items-center justify-center shadow-sm" aria-label="Siguiente novedad">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor Deslizante (Imágenes en la raíz de GitHub sin carpeta assets) -->
+            <div id="novedades-slider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
+
+                <!-- Tarjeta 1 -->
+                <article class="snap-start shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] bg-brand-ivory rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="relative h-52 bg-slate-200 overflow-hidden">
+                        <img src="novedad1.jpg" alt="Asamblea Semanal de Alabanza" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x500/0F172A/F3D078?text=Asamblea+Miercoles+7PM';">
+                        <span class="absolute top-4 left-4 bg-brand-red text-white text-[11px] font-bold uppercase px-3 py-1 rounded-full shadow">Cada Semana</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-gold block mb-2"><i class="fa-regular fa-clock mr-1"></i> Todos los Miércoles • 7:00 PM</span>
+                            <h3 class="font-title font-bold text-xl text-brand-navy mb-2">Asamblea de Alabanza y Sanación</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Vive una noche de alabanza comunitaria, proclamación de la Palabra y oración de intercesión por las familias y los enfermos.
+                            </p>
+                        </div>
+                        <a href="#encuentros" class="text-brand-red font-bold text-sm hover:underline inline-flex items-center gap-1.5">
+                            Ver horario y lugar <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="snap-start shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] bg-brand-ivory rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="relative h-52 bg-slate-200 overflow-hidden">
+                        <img src="novedad2.jpg" alt="Aniversario 48 Años" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x500/C41E24/FFFFFF?text=48+Aniversario+19+de+Julio';">
+                        <span class="absolute top-4 left-4 bg-brand-gold text-white text-[11px] font-bold uppercase px-3 py-1 rounded-full shadow">Evento Especial</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-gold block mb-2"><i class="fa-regular fa-calendar mr-1"></i> 19 de Julio</span>
+                            <h3 class="font-title font-bold text-xl text-brand-navy mb-2">Celebración de 48 Años de Historia</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Damos gracias a Dios por casi cinco décadas de fidelidad en el Santuario San Martín de Porres con Santa Misa y noche de avivamiento.
+                            </p>
+                        </div>
+                        <a href="#historia" class="text-brand-red font-bold text-sm hover:underline inline-flex items-center gap-1.5">
+                            Conoce nuestra historia <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="snap-start shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] bg-brand-ivory rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="relative h-52 bg-slate-200 overflow-hidden">
+                        <img src="novedad3.jpg" alt="Seminario de Vida en el Espíritu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x500/1E293B/FFFFFF?text=Seminario+de+Vida';">
+                        <span class="absolute top-4 left-4 bg-brand-navy text-white text-[11px] font-bold uppercase px-3 py-1 rounded-full shadow">Formación</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-gold block mb-2"><i class="fa-solid fa-dove mr-1"></i> Renovación Espiritual</span>
+                            <h3 class="font-title font-bold text-xl text-brand-navy mb-2">Seminarios de Vida en el Espíritu</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Renueva la gracia de tu Bautismo y descubre los dones del Espíritu Santo. Consulta las próximas fechas con nuestra coordinación.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/51955508109?text=Hola%20Freddy,%20deseo%20informaci%C3%B3n%20sobre%20los%20Seminarios%20de%20Vida%20del%20G.O.%20SMP" target="_blank" rel="noopener noreferrer" class="text-brand-red font-bold text-sm hover:underline inline-flex items-center gap-1.5">
+                            Consultar con Freddy <i class="fa-brands fa-whatsapp text-base"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 4 -->
+                <article class="snap-start shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] bg-brand-ivory rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="relative h-52 bg-slate-200 overflow-hidden">
+                        <img src="novedad4.jpg" alt="Encuentros Juveniles y Música" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x500/0B6BA8/FFFFFF?text=Jovenes+y+Musica+GO+SMP';">
+                        <span class="absolute top-4 left-4 bg-brand-marian text-white text-[11px] font-bold uppercase px-3 py-1 rounded-full shadow">Ministerios</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-gold block mb-2"><i class="fa-solid fa-guitar mr-1"></i> Convocatoria Abierta</span>
+                            <h3 class="font-title font-bold text-xl text-brand-navy mb-2">Únete a Jóvenes y Música</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Si deseas servir a Dios con tu alegría, tu voz o algún instrumento musical, te invitamos a integrarte a nuestros ministerios parroquiales.
+                            </p>
+                        </div>
+                        <a href="#ministerio-musica" class="text-brand-red font-bold text-sm hover:underline inline-flex items-center gap-1.5">
+                            Conocer los ministerios <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Indicador sutil de desplazamiento en móvil -->
+            <p class="text-center text-xs text-slate-400 mt-3 md:hidden">
+                <i class="fa-solid fa-arrows-left-right mr-1"></i> Desliza hacia los lados para ver más novedades
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== TODO SOBRE LA RCC Y SU LLEGADA AL PERÚ ==================== -->
+    <section id="rcc" class="py-24 bg-brand-navy text-white relative overflow-hidden">
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-brand-red/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-brand-goldLight/30 text-brand-goldLight text-xs font-bold uppercase tracking-widest mb-4">
+                    <i class="fa-solid fa-dove"></i> Identidad y Espiritualidad
+                </div>
+                <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-white">
+                    La Renovación Carismática Católica
+                </h2>
+                <p class="text-slate-300 mt-4 text-base">
+                    Una corriente de gracia suscitada por el Espíritu Santo para renovar la Iglesia, desde su origen mundial hasta su florecimiento en el Perú.
+                </p>
+            </div>
+
+            <!-- Pestañas Interactivas -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button type="button" onclick="switchRccTab('que-es')" id="tab-que-es" class="rcc-tab px-5 py-3 rounded-full font-bold text-sm transition-all bg-brand-red text-white shadow-lg">
+                    <i class="fa-solid fa-fire mr-1.5"></i> ¿Qué es la RCC?
+                </button>
+                <button type="button" onclick="switchRccTab('llegada-peru')" id="tab-llegada-peru" class="rcc-tab px-5 py-3 rounded-full font-bold text-sm transition-all bg-white/10 text-slate-200 hover:bg-white/20">
+                    <i class="fa-solid fa-earth-americas mr-1.5"></i> Historia: Cómo llegó al Perú
+                </button>
+                <button type="button" onclick="switchRccTab('espiritu')" id="tab-espiritu" class="rcc-tab px-5 py-3 rounded-full font-bold text-sm transition-all bg-white/10 text-slate-200 hover:bg-white/20">
+                    <i class="fa-solid fa-dove mr-1.5"></i> El Espíritu Santo y Carismas
+                </button>
+            </div>
+
+            <!-- Pestaña 1: ¿Qué es la RCC? -->
+            <div id="panel-que-es" class="rcc-panel">
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-brand-goldLight/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-goldLight flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-xl text-white mb-3">Corriente de Gracia</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            La RCC no es un movimiento cerrado, sino una <strong>corriente de gracia</strong> para toda la Iglesia Católica, reconocida y alentada por los Papas San Pablo VI, San Juan Pablo II, Benedicto XVI y el Papa Francisco.
+                        </p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-brand-goldLight/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-red/20 text-red-400 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-book-bible"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-xl text-white mb-3">Palabra y Sacramentos</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Promueve un encuentro vivo con Jesucristo resucitado, el amor profundo a las Sagradas Escrituras, la Adoración Eucarística, la vida sacramental y la devoción a la Virgen María.
+                        </p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-brand-goldLight/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-goldLight flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-hands-holding-circle"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-xl text-white mb-3">Misión Evangelizadora</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Impulsa a cada bautizado a compartir el Evangelio con alegría mediante los Grupos de Oración, los Seminarios de Vida en el Espíritu y el servicio caritativo al prójimo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña 2: Historia y Llegada al Perú -->
+            <div id="panel-llegada-peru" class="rcc-panel hidden">
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-10">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-slate-900/80 p-6 rounded-2xl border-t-4 border-brand-gold">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-goldLight">1962 - 1965</span>
+                            <h4 class="font-title font-bold text-lg text-white mt-1 mb-2">Concilio Vaticano II</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                San Juan XXIII pidió a Dios renovar sus maravillas en nuestra época como en un <strong>"Nuevo Pentecostés"</strong> para toda la Iglesia.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/80 p-6 rounded-2xl border-t-4 border-brand-red">
+                            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Febrero 1967</span>
+                            <h4 class="font-title font-bold text-lg text-white mt-1 mb-2">Retiro de Duquesne</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                En Pittsburgh (EE. UU.), jóvenes y docentes católicos vivieron una profunda efusión del Espíritu Santo que dio inicio a la RCC en el mundo.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/80 p-6 rounded-2xl border-t-4 border-brand-gold">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-goldLight">1970 - 1972</span>
+                            <h4 class="font-title font-bold text-lg text-white mt-1 mb-2">Llegada al Perú</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                A inicios de los años 70, sacerdotes misioneros y laicos trajeron esta experiencia al Perú, haciendo brotar los primeros grupos de oración en Lima y regiones.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/80 p-6 rounded-2xl border-t-4 border-brand-red">
+                            <span class="text-xs font-bold uppercase tracking-widest text-red-400">1978 - Hoy</span>
+                            <h4 class="font-title font-bold text-lg text-white mt-1 mb-2">Fruto en SMP</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Nació nuestro <strong>Grupo de Oración San Martín de Porres</strong> (19 de julio), hoy parte activa de la RCC de Carabayllo con 48 años de historia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña 3: El Espíritu Santo y Carismas -->
+            <div id="panel-espiritu" class="rcc-panel hidden">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-slate-900/80 border border-white/10 p-7 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-goldLight flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-xl text-white mb-2">Efusión del Espíritu</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Es el despertar consciente de la gracia recibida en el Bautismo y la Confirmación, permitiendo que el Espíritu Santo guíe nuestra vida diaria.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 border border-white/10 p-7 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-red/20 text-red-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-xl text-white mb-2">Dones y Carismas</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Dios regala dones como la sabiduría, el discernimiento, la fe, la sanación, la profecía y el servicio para edificar la Iglesia y consolar a los hermanos.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 border border-white/10 p-7 rounded-3xl">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-goldLight flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-xl text-white mb-2">Frutos de Santidad</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            El signo auténtico del Espíritu se refleja en sus frutos: amor, alegría, paz, paciencia, bondad, fidelidad, mansedumbre y dominio de sí (Gálatas 5, 22).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cita Bíblica -->
+            <div class="mt-12 bg-white/5 border border-brand-goldLight/25 p-7 rounded-3xl text-center max-w-4xl mx-auto">
+                <i class="fa-solid fa-quote-left text-xl text-brand-goldLight mb-3 block"></i>
+                <p class="font-serif text-lg sm:text-2xl text-white italic mb-2">
+                    "Recibirán la fuerza del Espíritu Santo que vendrá sobre ustedes, y serán mis testigos hasta los confines de la tierra."
+                </p>
+                <span class="text-brand-goldLight font-bold text-xs uppercase tracking-widest">— Hechos de los Apóstoles 1, 8</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ORACIÓN VENI CREATOR SPIRITUS ==================== -->
+    <section id="veni-creator" class="py-24 bg-brand-ivory relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-[2.2rem] border border-brand-gold/30 shadow-2xl overflow-hidden relative">
+                <!-- Marco decorativo superior e inferior dorado -->
+                <div class="h-2 bg-gradient-to-r from-brand-red via-brand-gold to-brand-red"></div>
+
+                <div class="p-8 sm:p-12 lg:p-14">
+                    <!-- Encabezado Solemne -->
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <div class="w-16 h-16 rounded-full bg-brand-ivory border border-brand-gold/40 text-brand-gold flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm">
+                            <i class="fa-solid fa-dove"></i>
+                        </div>
+                        <span class="text-brand-red font-bold text-xs uppercase tracking-[0.2em] block mb-2">Himno al Espíritu Santo</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-navy italic">
+                            Veni, Creator Spiritus
+                        </h2>
+                        <p class="text-slate-500 text-sm mt-3">
+                            Eleva esta antigua y sagrada oración de la Iglesia pidiendo la luz, la fortaleza y el fuego del Espíritu Creador.
+                        </p>
+
+                        <!-- Selector Español / Latín -->
+                        <div class="inline-flex bg-brand-ivory p-1 rounded-full border border-slate-200 mt-6">
+                            <button onclick="switchPrayerLang('es')" id="btn-prayer-es" class="px-5 py-2 rounded-full text-xs font-bold transition-all bg-brand-red text-white shadow">
+                                Español
+                            </button>
+                            <button onclick="switchPrayerLang('la')" id="btn-prayer-la" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-brand-navy">
+                                Latín
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Texto en Español -->
+                    <div id="prayer-es" class="grid md:grid-cols-2 gap-x-10 gap-y-6 font-serif text-slate-700 text-base sm:text-lg leading-relaxed max-w-4xl mx-auto">
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Ven, Espíritu Creador,<br>
+                            visita las almas de tus fieles,<br>
+                            llena con tu divina gracia<br>
+                            los corazones que Tú creaste.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Tú, a quien llamamos Paráclito,<br>
+                            don de Dios Altísimo,<br>
+                            fuente viva, fuego, caridad<br>
+                            y espiritual unción.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Tú derramas sobre nosotros los siete dones;<br>
+                            Tú, el dedo de la diestra del Padre;<br>
+                            Tú, fiel promesa del Padre,<br>
+                            que inspiras nuestras palabras.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Ilumina nuestros sentidos,<br>
+                            infunde tu amor en nuestros corazones,<br>
+                            y con tu perpetuo auxilio<br>
+                            fortalece nuestra débil carne.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Aleja de nosotros al enemigo,<br>
+                            danos pronto tu paz,<br>
+                            sé Tú mismo nuestro guía,<br>
+                            y puestos bajo tu dirección, evitaremos todo mal.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Por Ti conozcamos al Padre,<br>
+                            y también al Hijo,<br>
+                            y creamos en Ti, Espíritu de ambos,<br>
+                            por todos los siglos.
+                        </p>
+                        <div class="md:col-span-2 text-center pt-6 mt-2 border-t border-slate-100">
+                            <p class="italic text-brand-navy font-semibold">
+                                Gloria a Dios Padre, y al Hijo que resucitó de entre los muertos,<br>
+                                y al Espíritu Consolador, por los siglos de los siglos. <span class="text-brand-red font-bold not-italic">Amén.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Texto en Latín -->
+                    <div id="prayer-la" class="hidden grid md:grid-cols-2 gap-x-10 gap-y-6 font-serif text-slate-700 text-base sm:text-lg leading-relaxed max-w-4xl mx-auto italic">
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Veni, Creátor Spíritus,<br>
+                            mentes tuórum vísita,<br>
+                            imple supérna grátia,<br>
+                            quæ tu creásti péctora.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Qui díceris Paráclitus,<br>
+                            altíssimi donum Dei,<br>
+                            fons vivus, ignis, cáritas,<br>
+                            et spiritális únctio.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Tu septifórmis múnere,<br>
+                            dígitus patérnæ déxteræ,<br>
+                            tu rite promíssum Patris,<br>
+                            sermóne ditans gúttura.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Accénde lumen sénsibus,<br>
+                            infúnde amórem córdibus,<br>
+                            infírma nostri córporis<br>
+                            virtúte firmans pérpeti.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Hostem repéllas lóngius<br>
+                            pacémque dones prótinus;<br>
+                            ductóre sic te prǽvio<br>
+                            vitémus omne nóxium.
+                        </p>
+                        <p class="pl-4 border-l-2 border-brand-gold/60">
+                            Per te sciámus da Patrem<br>
+                            noscámus atque Fílium,<br>
+                            teque utriúsque Spíritum<br>
+                            credámus omni témpore.
+                        </p>
+                        <div class="md:col-span-2 text-center pt-6 mt-2 border-t border-slate-100">
+                            <p class="text-brand-navy font-semibold">
+                                Deo Patri sit glória, et Fílio, qui a mórtuis surréxit,<br>
+                                ac Paráclito, in sæculórum sǽcula. <span class="text-brand-red font-bold not-italic">Amen.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 48 AÑOS DE HISTORIA DEL G.O. SMP ==================== -->
+    <section id="historia" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-red font-bold text-xs uppercase tracking-widest mb-2 block">
+                    Nuestro Legado en San Martín de Porres
+                </span>
+                <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    48 Años Caminando en la Fe
+                </h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Tarjeta 48 Años -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-br from-brand-red to-brand-redDark rounded-[2rem] p-8 text-white shadow-2xl relative overflow-hidden text-center">
+                        <div class="absolute -top-10 -right-10 w-36 h-36 bg-brand-gold/25 rounded-full blur-2xl"></div>
+                        <span class="text-xs uppercase font-bold tracking-widest text-brand-goldLight bg-black/20 px-4 py-1.5 rounded-full inline-block mb-4">
+                            Fidelidad Ininterrumpida
+                        </span>
+                        <div class="font-title font-extrabold text-7xl sm:text-8xl leading-none mb-2">48</div>
+                        <div class="font-title text-2xl font-bold text-brand-goldLight mb-4">Años de Gracia y Oración</div>
+                        <p class="text-white/90 text-sm leading-relaxed mb-6">
+                            Casi medio siglo reuniéndonos en el <strong>Santuario San Martín de Porres</strong> para proclamar que Jesús está vivo y transforma corazones.
+                        </p>
+                        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-cake-candles text-brand-goldLight text-2xl"></i>
+                            <div class="text-left">
+                                <span class="block text-[10px] uppercase font-bold text-red-100">Fecha de Fundación</span>
+                                <span class="font-title font-bold text-white text-base">Aniversario: 19 de Julio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilares Históricos -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="bg-brand-ivory p-6 rounded-2xl border border-slate-200/80 flex gap-5 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-brand-red/20 text-brand-red flex items-center justify-center shrink-0 text-lg shadow-sm">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-title font-bold text-lg text-brand-navy mb-1">Semilla de Pentecostés en el Distrito</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Nacimos con el propósito de llevar la alegría del Evangelio a las familias de San Martín de Porres, haciendo de nuestra parroquia un verdadero cenáculo de oración.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-ivory p-6 rounded-2xl border border-slate-200/80 flex gap-5 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-brand-gold/30 text-brand-gold flex items-center justify-center shrink-0 text-lg shadow-sm">
+                            <i class="fa-solid fa-people-roof"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-title font-bold text-lg text-brand-navy mb-1">Generaciones Transformadas</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                A lo largo de estos 48 años hemos sido testigos de familias restauradas, vocaciones fortalecidas, sanaciones y corazones renovados por la misericordia de Dios.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-ivory p-6 rounded-2xl border border-slate-200/80 flex gap-5 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-brand-navy/20 text-brand-navy flex items-center justify-center shrink-0 text-lg shadow-sm">
+                            <i class="fa-solid fa-hands-praying"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-title font-bold text-lg text-brand-navy mb-1">Cada 19 de Julio: Fiesta de Gratitud</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Celebramos cada aniversario con alabanza, testimonios de fe y acción de gracias por el don de nuestra comunidad carismática en la Diócesis de Carabayllo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MINISTERIO DE JÓVENES ==================== -->
+    <section id="jovenes" class="py-24 bg-brand-navy text-white relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-80 h-80 bg-brand-marian/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <span class="inline-flex items-center gap-2 bg-white/10 border border-brand-goldLight/30 text-brand-goldLight font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-5">
+                        <i class="fa-solid fa-bolt"></i> Juventud Carismática • G.O. SMP
+                    </span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-extrabold leading-tight mb-5">
+                        Ministerio de Jóvenes: <span class="text-brand-goldLight">Fuego que no se apaga</span>
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed mb-8">
+                        Ser joven y católico es una aventura llena de sentido. Nuestro Ministerio de Jóvenes ofrece amistad verdadera, alegría, formación cristiana y encuentros profundos con Cristo vivo.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="bg-white/5 p-4 rounded-2xl border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-guitar text-brand-goldLight text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="font-title font-bold text-sm">Alabanza y Dinámicas</h4>
+                                <p class="text-xs text-slate-300 mt-0.5">Cantos alegres y espacios fraternos.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-2xl border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-fire text-brand-goldLight text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="font-title font-bold text-sm">Retiros Juveniles</h4>
+                                <p class="text-xs text-slate-300 mt-0.5">Experiencias que renuevan tu vida.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-2xl border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-people-group text-brand-goldLight text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="font-title font-bold text-sm">Amistad en Cristo</h4>
+                                <p class="text-xs text-slate-300 mt-0.5">Una comunidad que camina contigo.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-2xl border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-hand-holding-heart text-brand-goldLight text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="font-title font-bold text-sm">Servicio y Misión</h4>
+                                <p class="text-xs text-slate-300 mt-0.5">Talentos al servicio de la Iglesia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/51998693678?text=Hola,%20quiero%20unirme%20al%20Ministerio%20de%20J%C3%B3venes%20del%20Grupo%20de%20Oraci%C3%B3n%20SMP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-brand-red hover:bg-brand-redDark text-white font-bold px-8 py-4 rounded-full shadow-lg transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Unirme al Ministerio de Jóvenes</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="bg-white/5 border border-white/15 rounded-[2rem] p-8 sm:p-10 text-center">
+                        <div class="w-20 h-20 rounded-2xl bg-brand-gold/20 border border-brand-goldLight/40 text-brand-goldLight flex items-center justify-center text-3xl mx-auto mb-6">
+                            <i class="fa-solid fa-dove"></i>
+                        </div>
+                        <h3 class="font-serif italic text-2xl sm:text-3xl font-bold mb-4 text-white">
+                            "No tengan miedo de ser santos"
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Dios sueña grandes cosas contigo. Si quieres crecer en tu fe, hacer amigos sanos y descubrir tu propósito, el Ministerio de Jóvenes del G.O. SMP te espera con las puertas abiertas.
+                        </p>
+                        <div class="inline-flex flex-wrap justify-center gap-2 text-xs font-semibold text-brand-goldLight">
+                            <span class="bg-white/10 px-3.5 py-1.5 rounded-full">#JóvenesCarismáticos</span>
+                            <span class="bg-white/10 px-3.5 py-1.5 rounded-full">#RCCCarabayllo</span>
+                            <span class="bg-white/10 px-3.5 py-1.5 rounded-full">#GOSMP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MINISTERIO DE MÚSICA Y 5 CANTOS DE ALABANZA ==================== -->
+    <section id="ministerio-musica" class="py-24 bg-brand-ivory border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Presentación del Ministerio de Música -->
+            <div class="bg-white rounded-[2rem] border border-slate-200/90 shadow-lg p-8 lg:p-12 mb-16">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="inline-flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-widest mb-3">
+                            <i class="fa-solid fa-music"></i> Servicio Litúrgico y Carismático
+                        </span>
+                        <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4">
+                            Ministerio de Música y Alabanza
+                        </h2>
+                        <p class="text-slate-600 text-base leading-relaxed mb-6">
+                            <em>"El que canta ora dos veces."</em> Nuestro <strong>Ministerio de Música</strong> anima cada asamblea con alegría, unción y reverencia, guiando a toda la comunidad hacia la alabanza gozosa y la adoración profunda ante el Señor.
+                        </p>
+                        <div class="grid sm:grid-cols-3 gap-4 mb-7 text-sm">
+                            <div class="bg-brand-ivory p-4 rounded-2xl border border-slate-200/70">
+                                <i class="fa-solid fa-microphone-lines text-brand-red text-lg mb-2 block"></i>
+                                <span class="font-bold text-brand-navy block">Voces y Coro</span>
+                                <span class="text-xs text-slate-500">Armonía y oración cantada</span>
+                            </div>
+                            <div class="bg-brand-ivory p-4 rounded-2xl border border-slate-200/70">
+                                <i class="fa-solid fa-guitar text-brand-gold text-lg mb-2 block"></i>
+                                <span class="font-bold text-brand-navy block">Instrumentistas</span>
+                                <span class="text-xs text-slate-500">Guitarra, teclado, percusión</span>
+                            </div>
+                            <div class="bg-brand-ivory p-4 rounded-2xl border border-slate-200/70">
+                                <i class="fa-solid fa-heart text-brand-red text-lg mb-2 block"></i>
+                                <span class="font-bold text-brand-navy block">Corazón Servidor</span>
+                                <span class="text-xs text-slate-500">Ensayos y formación espiritual</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/51955508109?text=Hola%20Freddy,%20me%20gustar%C3%ADa%20participar%20en%20el%20Ministerio%20de%20M%C3%BAsica%20del%20G.O.%20SMP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-brand-navy hover:bg-brand-red text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
+                            <span>Quiero servir en el Ministerio de Música</span>
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-brand-navy text-white rounded-3xl p-8 text-center relative overflow-hidden">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-gold/20 text-brand-goldLight flex items-center justify-center text-3xl mx-auto mb-5">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <h3 class="font-title font-bold text-xl mb-2">Escucha Nuestras Alabanzas</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                Hemos seleccionado 5 cantos representativos para que puedas orar y alabar a Dios desde donde estés.
+                            </p>
+                            <div class="h-7 flex items-end justify-center gap-1.5 text-brand-goldLight">
+                                <span class="eq-bar h-full eq-1"></span>
+                                <span class="eq-bar h-full eq-2"></span>
+                                <span class="eq-bar h-full eq-3"></span>
+                                <span class="eq-bar h-full eq-4"></span>
+                                <span class="eq-bar h-full eq-2"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de 5 Canciones con Paleta Coherente y Elegante -->
+            <div id="musica" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Canción 1: Renovación Carismática Católica -->
+                <div class="bg-brand-navy text-white border border-brand-gold/40 rounded-3xl p-6 flex flex-col justify-between shadow-xl md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-gold text-brand-navy text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-star"></i> #1 • Himno Carismático
+                            </span>
+                            <div class="h-5 flex items-end gap-1 text-brand-goldLight">
+                                <span class="eq-bar h-full eq-1"></span>
+                                <span class="eq-bar h-full eq-2"></span>
+                                <span class="eq-bar h-full eq-3"></span>
+                                <span class="eq-bar h-full eq-4"></span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-red text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                                <i class="fa-solid fa-dove"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-title font-bold text-xl text-white">Canto de la Renovación Carismática Católica</h3>
+                                <span class="text-xs text-brand-goldLight font-medium">Identidad, Unidad y Fuego de Pentecostés</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Canto emblemático que celebra nuestra pertenencia a la corriente de gracia de la Renovación Carismática Católica, invocando el poder del Espíritu Santo sobre toda la Iglesia.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 p-2.5 rounded-2xl">
+                        <audio controls class="w-full h-10 audio-track">
+                            <source src="cancion1.mp3" type="audio/mpeg">
+                            Tu navegador no soporta audio HTML5.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- Canción 2: Templo Vivo -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between shadow-md hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-ivory text-brand-red border border-brand-red/20 text-xs font-bold px-3 py-1 rounded-full uppercase">#2 • Consagración</span>
+                            <i class="fa-solid fa-church text-brand-gold"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-lg text-brand-navy mb-1">Templo Vivo</h3>
+                        <span class="text-xs text-slate-400 block mb-3">Morada del Espíritu Santo</span>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Una alabanza que nos recuerda que nuestro corazón y nuestra comunidad son templo vivo donde habita Dios.
+                        </p>
+                    </div>
+                    <div class="bg-brand-ivory p-2 rounded-2xl border border-slate-200/70">
+                        <audio controls class="w-full h-10 audio-track">
+                            <source src="cancion2.mp3" type="audio/mpeg">
+                            Tu navegador no soporta audio HTML5.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- Canción 3: Danza de Avivamiento -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between shadow-md hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-ivory text-brand-red border border-brand-red/20 text-xs font-bold px-3 py-1 rounded-full uppercase">#3 • Avivamiento</span>
+                            <i class="fa-solid fa-guitar text-brand-gold"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-lg text-brand-navy mb-1">Danza de Avivamiento</h3>
+                        <span class="text-xs text-slate-400 block mb-3">Gozo y Júbilo Carismático</span>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Ritmo alegre y festivo para celebrar con palmas y júbilo la vida nueva que trae el Espíritu Santo.
+                        </p>
+                    </div>
+                    <div class="bg-brand-ivory p-2 rounded-2xl border border-slate-200/70">
+                        <audio controls class="w-full h-10 audio-track">
+                            <source src="cancion3.mp3" type="audio/mpeg">
+                            Tu navegador no soporta audio HTML5.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- Canción 4: Espíritu de Dios (Llena mi Vida) - Clásico de la RCC -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between shadow-md hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-ivory text-brand-red border border-brand-red/20 text-xs font-bold px-3 py-1 rounded-full uppercase">#4 • Clásico RCC</span>
+                            <i class="fa-solid fa-dove text-brand-gold"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-lg text-brand-navy mb-1">Espíritu de Dios (Llena mi Vida)</h3>
+                        <span class="text-xs text-slate-400 block mb-3">Himno Clásico de la Renovación Carismática</span>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Canto tradicional de la RCC que invita al Espíritu de Dios a llenar nuestra vida, nuestra alma y todo nuestro ser con su presencia.
+                        </p>
+                    </div>
+                    <div class="bg-brand-ivory p-2 rounded-2xl border border-slate-200/70">
+                        <audio controls class="w-full h-10 audio-track">
+                            <source src="cancion4.mp3" type="audio/mpeg">
+                            Tu navegador no soporta audio HTML5.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- Canción 5: Fuego de Pentecostés -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between shadow-md hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-ivory text-brand-red border border-brand-red/20 text-xs font-bold px-3 py-1 rounded-full uppercase">#5 • Adoración</span>
+                            <i class="fa-solid fa-fire text-brand-gold"></i>
+                        </div>
+                        <h3 class="font-title font-bold text-lg text-brand-navy mb-1">Fuego de Pentecostés</h3>
+                        <span class="text-xs text-slate-400 block mb-3">Oración e Invocación</span>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Melodía de oración íntima ideal para los momentos de efusión, sanación interior y silencio adorador.
+                        </p>
+                    </div>
+                    <div class="bg-brand-ivory p-2 rounded-2xl border border-slate-200/70">
+                        <audio controls class="w-full h-10 audio-track">
+                            <source src="cancion5.mp3" type="audio/mpeg">
+                            Tu navegador no soporta audio HTML5.
+                        </audio>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ASAMBLEA SEMANAL Y RESPONSABLE ==================== -->
+    <section id="encuentros" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brand-gold font-bold text-xs uppercase tracking-widest mb-2 block">
+                    Punto de Encuentro
+                </span>
+                <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    Nuestra Asamblea Semanal de Oración
+                </h2>
+                <p class="text-slate-500 mt-2">Un momento especial en tu semana para descansar en la presencia de Dios.</p>
+            </div>
+
+            <div class="bg-brand-ivory rounded-[2rem] border border-slate-200 p-8 lg:p-12 shadow-lg max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7">
+                        <div class="inline-flex items-center gap-2 bg-white text-brand-red font-bold text-xs uppercase px-4 py-1.5 rounded-full border border-brand-red/20 mb-4">
+                            <i class="fa-solid fa-calendar-day"></i> Horario Fijo Semanal
+                        </div>
+                        <h3 class="font-title text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
+                            Todos los Miércoles a las 7:00 PM
+                        </h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Vivimos una asamblea carismática llena de fe: alabanza con cantos de júbilo, escucha de la Palabra de Dios, predicación inspirada y oración comunitaria de intercesión y sanación.
+                        </p>
+
+                        <ul class="space-y-2.5 mb-8 text-slate-700 font-medium text-sm sm:text-base">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+                                <span>Ingreso totalmente libre y gratuito</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+                                <span>Abierto a jóvenes, adultos, familias y personas mayores</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+                                <span>No necesitas inscripción previa, ¡solo ven!</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://wa.me/51998693678?text=Hola,%20deseo%20asistir%20este%20mi%C3%A9rcoles%20al%20Grupo%20de%20Oraci%C3%B3n%20San%20Mart%C3%ADn%20de%20Porres" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1fb857] text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-md transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>WhatsApp del Grupo</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta del Responsable: Freddy -->
+                    <div class="md:col-span-5 bg-white p-7 rounded-3xl border border-slate-200 shadow-md text-center">
+                        <div class="w-36 h-36 rounded-2xl overflow-hidden mx-auto mb-4 border-4 border-brand-gold/40 shadow-lg bg-brand-ivory">
+                            <img src="freddy.jpg" alt="Freddy - Responsable del Grupo de Oración SMP" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/300x300/0F172A/F3D078?text=Freddy';">
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red block mb-1">Responsable del Grupo</span>
+                        <h4 class="font-title font-extrabold text-brand-navy text-xl mb-1">Freddy</h4>
+                        <p class="text-xs text-slate-500 mb-5">Coordinación del Grupo de Oración San Martín de Porres</p>
+
+                        <div class="space-y-2.5">
+                            <a href="tel:+51955508109" class="w-full inline-flex items-center justify-center gap-2 bg-brand-ivory hover:bg-brand-navy hover:text-white text-brand-navy border border-slate-200 px-4 py-3 rounded-xl font-bold text-sm transition-colors">
+                                <i class="fa-solid fa-phone text-brand-red"></i>
+                                <span>+51 955 508 109</span>
+                            </a>
+                            <a href="https://wa.me/51955508109?text=Hola%20Freddy,%20me%20comunico%20desde%20la%20p%C3%A1gina%20web%20del%20Grupo%20de%20Oraci%C3%B3n%20SMP" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-redDark text-white px-4 py-3 rounded-xl font-bold text-sm transition-colors shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Escribir a Freddy</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERÍA DE MOMENTOS ==================== -->
+    <section id="galeria" class="py-24 bg-brand-ivory border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brand-gold font-bold text-xs uppercase tracking-widest mb-2 block">
+                    Comunidad en Acción
+                </span>
+                <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    Galería de Momentos y Alabanza
+                </h2>
+                <p class="text-slate-500 mt-2">Haz clic en cualquier fotografía para verla en pantalla completa.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative rounded-3xl overflow-hidden shadow-md bg-white cursor-pointer aspect-[4/3]" onclick="openModal('galeria1.jpg', 'Asamblea de Alabanza y Adoración')">
+                    <img src="galeria1.jpg" alt="Alabanza y Adoración" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/F3D078?text=Alabanza+y+Adoracion';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end text-white">
+                        <span class="text-xs font-bold text-brand-goldLight uppercase">Asamblea</span>
+                        <h4 class="font-title font-bold text-lg">Alabanza y Adoración</h4>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-3xl overflow-hidden shadow-md bg-white cursor-pointer aspect-[4/3]" onclick="openModal('galeria2.jpg', 'Oración Comunitaria de Intercesión')">
+                    <img src="galeria2.jpg" alt="Oración Comunitaria" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/1E293B/FFFFFF?text=Oracion+Comunitaria';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end text-white">
+                        <span class="text-xs font-bold text-brand-goldLight uppercase">Intercesión</span>
+                        <h4 class="font-title font-bold text-lg">Oración Comunitaria</h4>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-3xl overflow-hidden shadow-md bg-white cursor-pointer aspect-[4/3]" onclick="openModal('galeria3.jpg', 'Aniversario 19 de Julio')">
+                    <img src="galeria3.jpg" alt="Aniversario 19 de Julio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/C41E24/FFFFFF?text=Aniversario+19+de+Julio';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end text-white">
+                        <span class="text-xs font-bold text-brand-goldLight uppercase">48 Años</span>
+                        <h4 class="font-title font-bold text-lg">Fiesta de Aniversario (19 Julio)</h4>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-3xl overflow-hidden shadow-md bg-white cursor-pointer aspect-[4/3]" onclick="openModal('galeria4.jpg', 'Proclamación de la Palabra')">
+                    <img src="galeria4.jpg" alt="Proclamación de la Palabra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/334155/F3D078?text=Palabra+de+Dios';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end text-white">
+                        <span class="text-xs font-bold text-brand-goldLight uppercase">Evangelización</span>
+                        <h4 class="font-title font-bold text-lg">Proclamación de la Palabra</h4>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-3xl overflow-hidden shadow-md bg-white cursor-pointer aspect-[4/3]" onclick="openModal('galeria5.jpg', 'Ministerio de Jóvenes y Fraternidad')">
+                    <img src="galeria5.jpg" alt="Fraternidad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=Jovenes+y+Fraternidad';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end text-white">
+                        <span class="text-xs font-bold text-brand-goldLight uppercase">Fraternidad</span>
+                        <h4 class="font-title font-bold text-lg">Jóvenes y Acogida Fraterna</h4>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-3xl overflow-hidden shadow-md bg-white cursor-pointer aspect-[4/3]" onclick="openModal('galeria6.jpg', 'Ministerio de Música y Efusión')">
+                    <img src="galeria6.jpg" alt="Efusión del Espíritu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/99151A/F3D078?text=Efusion+del+Espiritu';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end text-white">
+                        <span class="text-xs font-bold text-brand-goldLight uppercase">Pentecostés</span>
+                        <h4 class="font-title font-bold text-lg">Efusión del Espíritu Santo</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visor Modal de Imágenes -->
+    <div id="image-modal" class="fixed inset-0 z-50 bg-brand-navy/95 hidden items-center justify-center p-4" onclick="closeModal()">
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute -top-12 right-0 text-white hover:text-brand-goldLight text-3xl focus:outline-none" aria-label="Cerrar imagen">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="modal-img" src="" alt="Vista ampliada" class="w-full h-auto max-h-[80vh] object-contain rounded-2xl shadow-2xl">
+            <p id="modal-caption" class="text-center text-white font-title text-lg font-bold mt-4"></p>
+        </div>
+    </div>
+
+    <!-- ==================== PREGUNTAS FRECUENTES ==================== -->
+    <section id="faq" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-brand-gold font-bold text-xs uppercase tracking-widest mb-2 block">
+                    Aclaramos tus Dudas
+                </span>
+                <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    Preguntas Frecuentes
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-brand-ivory rounded-2xl p-6 border border-slate-200/80 cursor-pointer hover:border-brand-gold transition-colors" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between font-title font-bold text-brand-navy text-base sm:text-lg gap-4">
+                        <span>¿Puedo asistir aunque sea mi primera vez en un grupo de oración?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300 shrink-0"></i>
+                    </div>
+                    <p class="hidden text-slate-600 mt-4 text-sm leading-relaxed">
+                        ¡Por supuesto! Te recibiremos con mucha alegría. No necesitas experiencia previa ni pertenecer a la parroquia; nuestras puertas están abiertas para todos.
+                    </p>
+                </div>
+
+                <div class="bg-brand-ivory rounded-2xl p-6 border border-slate-200/80 cursor-pointer hover:border-brand-gold transition-colors" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between font-title font-bold text-brand-navy text-base sm:text-lg gap-4">
+                        <span>¿Cuál es el día y horario de la asamblea?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300 shrink-0"></i>
+                    </div>
+                    <p class="hidden text-slate-600 mt-4 text-sm leading-relaxed">
+                        Nos reunimos <strong>todos los miércoles a las 7:00 PM</strong> en la Parroquia Santuario San Martín de Porres (Ca. Juan XXIII 309, San Martín de Porres).
+                    </p>
+                </div>
+
+                <div class="bg-brand-ivory rounded-2xl p-6 border border-slate-200/80 cursor-pointer hover:border-brand-gold transition-colors" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between font-title font-bold text-brand-navy text-base sm:text-lg gap-4">
+                        <span>¿Cómo puedo integrarme al Ministerio de Jóvenes o al Ministerio de Música?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300 shrink-0"></i>
+                    </div>
+                    <p class="hidden text-slate-600 mt-4 text-sm leading-relaxed">
+                        Solo acércate el miércoles o comunícate directamente con nuestro responsable <strong>Freddy (+51 955 508 109)</strong> o al WhatsApp del grupo (+51 998 693 678).
+                    </p>
+                </div>
+
+                <div class="bg-brand-ivory rounded-2xl p-6 border border-slate-200/80 cursor-pointer hover:border-brand-gold transition-colors" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between font-title font-bold text-brand-navy text-base sm:text-lg gap-4">
+                        <span>¿Tiene algún costo participar?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300 shrink-0"></i>
+                    </div>
+                    <p class="hidden text-slate-600 mt-4 text-sm leading-relaxed">
+                        No. Todas nuestras asambleas de oración son completamente gratuitas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== UBICACIÓN Y GOOGLE MAPS ==================== -->
+    <section id="ubicacion" class="py-24 bg-brand-ivory border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-red font-bold text-xs uppercase tracking-widest mb-2 block">
+                    Visítanos
+                </span>
+                <h2 class="font-title text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    ¿Dónde nos encontramos?
+                </h2>
+                <p class="text-slate-500 mt-2">Parroquia Santuario San Martín de Porres, Lima, Perú.</p>
+            </div>
+
+            <div class="bg-brand-navy rounded-[2rem] p-6 sm:p-8 shadow-2xl text-white">
+                <div class="grid lg:grid-cols-12 gap-6 items-center mb-7">
+                    <div class="lg:col-span-8">
+                        <div class="flex items-center gap-3 text-brand-goldLight font-bold text-lg mb-1">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Parroquia Santuario San Martín de Porres</span>
+                        </div>
+                        <p class="text-slate-300 text-sm sm:text-base">
+                            Ca. Juan XXIII 309, San Martín de Porres 15102, Lima, Perú.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 text-left lg:text-right">
+                        <a href="https://maps.app.goo.gl/AE9QZQ684uDCawXA6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redDark text-white px-6 py-3.5 rounded-full font-bold text-sm transition-all shadow-lg">
+                            <span>Abrir en Google Maps</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="w-full h-96 rounded-2xl overflow-hidden border border-white/15">
+                    <iframe
+                        title="Mapa Parroquia Santuario San Martín de Porres"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.385521782299!2d-77.0543!3d-12.0169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105cf4e815e985b%3A0xb3e71ec26d70a3fb!2sCa.%20Juan%20XXIII%20309%2C%20San%20Mart%C3%ADn%20de%20Porres%2015102!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe"
+                        class="w-full h-full border-0"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+    <a href="https://wa.me/51998693678?text=Hola,%20deseo%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Grupo%20de%20Oraci%C3%B3n%20San%20Mart%C3%ADn%20de%20Porres"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#1fb857] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl transition-all hover:scale-110 group"
+       aria-label="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute right-16 bg-brand-navy text-white text-xs font-bold px-3.5 py-2 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+            ¡Escríbenos por WhatsApp!
+        </span>
+    </a>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-brand-navy text-slate-400 pt-16 pb-10 border-t-4 border-brand-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-8 mb-12">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <!-- Logo en el footer con fondo blanco limpio -->
+                        <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+                            <img src="logo.png" alt="Logo G.O. SMP" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/100x100/FFFFFF/C41E24?text=GO+SMP';">
+                        </div>
+                        <div>
+                            <span class="font-title font-bold text-white text-lg block leading-tight">Grupo de Oración San Martín de Porres</span>
+                            <span class="text-xs font-medium text-brand-goldLight">RCC de Carabayllo • Lima, Perú</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Celebrando 48 años de historia, alabanza y efusión del Espíritu Santo en la Parroquia Santuario San Martín de Porres.
+                    </p>
+                    <span class="inline-flex items-center gap-2 bg-white/10 text-brand-goldLight text-xs font-bold px-3.5 py-1.5 rounded-full">
+                        <i class="fa-solid fa-cake-candles"></i> Aniversario: 19 de Julio
+                    </span>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-title font-bold text-white text-sm uppercase tracking-wider mb-4">Secciones</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#novedades" class="hover:text-brand-goldLight transition-colors">Últimas Novedades</a></li>
+                        <li><a href="#rcc" class="hover:text-brand-goldLight transition-colors">La RCC y el Perú</a></li>
+                        <li><a href="#veni-creator" class="hover:text-brand-goldLight transition-colors">Veni Creator Spiritus</a></li>
+                        <li><a href="#historia" class="hover:text-brand-goldLight transition-colors">48 Años de Historia</a></li>
+                        <li><a href="#jovenes" class="hover:text-brand-goldLight transition-colors">Ministerio de Jóvenes</a></li>
+                        <li><a href="#ministerio-musica" class="hover:text-brand-goldLight transition-colors">Ministerio de Música</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-title font-bold text-white text-sm uppercase tracking-wider mb-4">Contacto y Horario</h4>
+                    <p class="text-sm text-white font-bold mb-1"><i class="fa-regular fa-calendar text-brand-goldLight mr-2"></i>Todos los Miércoles — 7:00 PM</p>
+                    <p class="text-xs text-slate-400 mb-4">Parroquia Santuario San Martín de Porres<br>Ca. Juan XXIII 309, San Martín de Porres 15102</p>
+
+                    <div class="space-y-2 text-sm">
+                        <p class="text-slate-300">
+                            <span class="text-xs uppercase tracking-wider text-brand-goldLight font-bold block">Responsable: Freddy</span>
+                            <a href="tel:+51955508109" class="hover:text-white font-semibold inline-flex items-center gap-2 mt-0.5">
+                                <i class="fa-solid fa-phone text-brand-red text-xs"></i> +51 955 508 109
+                            </a>
+                        </p>
+                        <p>
+                            <a href="https://wa.me/51998693678" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-semibold text-[#25D366] hover:underline">
+                                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp: +51 998 693 678
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <p>&copy; 2026 Grupo de Oración San Martín de Porres (RCC Carabayllo).</p>
+                <p class="text-slate-400">¡Ven, Espíritu Creador, renueva la faz de la tierra!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Frases animadas del Hero
+        const phrases = [
+            "encender el fuego del Espíritu Santo",
+            "experimentar el amor vivo de Jesús",
+            "alabar a Dios con alegría y gozo",
+            "caminar en comunidad y fe",
+            "vivir un nuevo Pentecostés"
+        ];
+        let phraseIdx = 0;
+        const textElement = document.getElementById('animated-text');
+
+        function rotatePhrases() {
+            if (!textElement) return;
+            textElement.style.opacity = '0';
+            textElement.style.transform = 'translateY(8px)';
+            setTimeout(() => {
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                textElement.textContent = phrases[phraseIdx];
+                textElement.style.opacity = '1';
+                textElement.style.transform = 'translateY(0)';
+            }, 450);
+        }
+        setInterval(rotatePhrases, 3400);
+
+        // 2. Contador en vivo al próximo Miércoles 7:00 PM
+        function getNextWednesday7PM() {
+            const now = new Date();
+            const target = new Date(now);
+            const dayOfWeek = now.getDay(); // 3 = Miércoles
+            let daysUntil = (3 - dayOfWeek + 7) % 7;
+
+            if (daysUntil === 0 && (now.getHours() > 19 || (now.getHours() === 19 && now.getMinutes() >= 0))) {
+                daysUntil = 7;
+            }
+            target.setDate(now.getDate() + daysUntil);
+            target.setHours(19, 0, 0, 0);
+            return target;
+        }
+
+        function updateCountdown() {
+            const diff = getNextWednesday7PM() - new Date();
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-mins');
+            const secsEl = document.getElementById('cd-secs');
+
+            if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+            if (diff <= 0) {
+                daysEl.textContent = hoursEl.textContent = minsEl.textContent = secsEl.textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minsEl.textContent = String(minutes).padStart(2, '0');
+            secsEl.textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 3. Menú Móvil
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // 4. Carrusel Deslizante de Novedades
+        function slideNovedades(direction) {
+            const slider = document.getElementById('novedades-slider');
+            if (!slider) return;
+            const scrollAmount = Math.min(slider.clientWidth * 0.85, 400);
+            slider.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // 5. Pestañas interactivas de la RCC
+        function switchRccTab(tabId) {
+            document.querySelectorAll('.rcc-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.rcc-tab').forEach(btn => {
+                btn.className = 'rcc-tab px-5 py-3 rounded-full font-bold text-sm transition-all bg-white/10 text-slate-200 hover:bg-white/20';
+            });
+
+            const activePanel = document.getElementById('panel-' + tabId);
+            const activeBtn = document.getElementById('tab-' + tabId);
+
+            if (activePanel) activePanel.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.className = 'rcc-tab px-5 py-3 rounded-full font-bold text-sm transition-all bg-brand-red text-white shadow-lg';
+            }
+        }
+
+        // 6. Selector de idioma para la oración Veni Creator Spiritus
+        function switchPrayerLang(lang) {
+            const esEl = document.getElementById('prayer-es');
+            const laEl = document.getElementById('prayer-la');
+            const btnEs = document.getElementById('btn-prayer-es');
+            const btnLa = document.getElementById('btn-prayer-la');
+
+            if (!esEl || !laEl || !btnEs || !btnLa) return;
+
+            if (lang === 'es') {
+                esEl.classList.remove('hidden');
+                laEl.classList.add('hidden');
+                btnEs.className = 'px-5 py-2 rounded-full text-xs font-bold transition-all bg-brand-red text-white shadow';
+                btnLa.className = 'px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-brand-navy';
+            } else {
+                esEl.classList.add('hidden');
+                laEl.classList.remove('hidden');
+                btnLa.className = 'px-5 py-2 rounded-full text-xs font-bold transition-all bg-brand-red text-white shadow';
+                btnEs.className = 'px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-brand-navy';
+            }
+        }
+
+        // 7. Reproducir solo un audio a la vez
+        const audioTracks = document.querySelectorAll('.audio-track');
+        audioTracks.forEach(track => {
+            track.addEventListener('play', () => {
+                audioTracks.forEach(other => {
+                    if (other !== track) other.pause();
+                });
+            });
+        });
+
+        // 8. Modal de Galería
+        function openModal(imgSrc, captionText) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalCaption = document.getElementById('modal-caption');
+            if (modal && modalImg && modalCaption) {
+                modalImg.src = imgSrc;
+                modalCaption.textContent = captionText;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('image-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // 9. Acordeón de Preguntas Frecuentes
+        function toggleFaq(element) {
+            const p = element.querySelector('p');
+            const icon = element.querySelector('i');
+            if (p) p.classList.toggle('hidden');
+            if (icon) icon.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>
